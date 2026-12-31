@@ -10,7 +10,7 @@ from metrics import (
     calculate_volatility,
 )
 
-DATA = Path(__file__).resolve().parent / "data"
+DATA = Path(__file__).resolve().parent
 TRADING_DAYS = 252
 TOLERANCE = 1e-7  # absolute, in each dashboard column's displayed units
 

@@ -2,7 +2,7 @@
 
 **How often should investors rebalance?** I built PortfolioLab to compare five rebalancing rules for the same ETF portfolio. Excel handles the inputs and interactive charts. Python models the portfolio and measures risk, return and turnover.
 
-[Read the two-page case study](PortfolioLab.pdf) · [Enlarge the dashboard](assets/dashboard.png) · [Inspect the calculations](metrics.py) · [Run the checks](#run-the-checks)
+[Read the two-page case study](PortfolioLab.pdf) · [Enlarge the dashboard](dashboard.png) · [Inspect the calculations](metrics.py) · [Run the checks](#run-the-checks)
 
 ## What the backtest showed
 
@@ -19,7 +19,7 @@ Starting with $100,000, buy and hold finished **$13,463 ahead of quarterly rebal
 
 Daily rebalancing finished $519 ahead of quarterly rebalancing, with more than seven times the turnover. This run assumed zero trading costs. I would test how sensitive that narrow lead is to trading costs before drawing a conclusion about frequency.
 
-![Excel dashboard comparing five strategies across cumulative performance, drawdowns, excess return and risk versus return](assets/dashboard.png)
+![Excel dashboard comparing five strategies across cumulative performance, drawdowns, excess return and risk versus return](dashboard.png)
 
 ## How the model works
 
@@ -52,9 +52,9 @@ The daily strategy gives a useful cross-check. The initial ETF weights, asset vo
 
 | File | Contents |
 |:--|:--|
-| [portfolio_values.csv](data/portfolio_values.csv) | Daily simulated portfolio and benchmark values in USD |
-| [dashboard.csv](data/dashboard.csv) | Eight reference metrics for each of the five strategies |
-| [asset_risk.csv](data/asset_risk.csv) | Initial weights, annualised ETF volatilities and correlations |
+| [portfolio_values.csv](portfolio_values.csv) | Daily simulated portfolio and benchmark values in USD |
+| [dashboard.csv](dashboard.csv) | Eight reference metrics for each of the five strategies |
+| [asset_risk.csv](asset_risk.csv) | Initial weights, annualised ETF volatilities and correlations |
 
 CAGR uses elapsed calendar days divided by 365.25. Volatility and tracking error use sample standard deviations and 252 trading days per year. The Sharpe ratio assumes a zero risk-free rate in this run. Annualised excess return is the difference in CAGRs, in percentage points. The information ratio uses annualised arithmetic mean active return divided by tracking error.
 
