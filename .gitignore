@@ -1,0 +1,15 @@
+# Keep private working files and credentials out of the showcase
+*.xlsx
+*.xlsm
+*.xls
+*.log
+PortfolioLab_Log.txt
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.DS_Store
