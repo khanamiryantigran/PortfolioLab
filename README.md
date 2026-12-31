@@ -4,6 +4,13 @@
 
 [Read the two-page case study](PortfolioLab.pdf) · [Enlarge the dashboard](dashboard.png) · [Inspect the calculations](metrics.py) · [Run the checks](#run-the-checks)
 
+Backtest assumptions
+- Investment period: 9 January 2017 – 27 November 2026
+- Initial investment: $100,000
+- Portfolio: 60% US equities, 25% US bonds, 15% gold
+- Benchmark: 60% US equities, 40% US bonds
+- Transaction costs: 0 bps
+
 ## What the backtest showed
 
 Starting with $100,000, buy and hold finished **$13,463 ahead of quarterly rebalancing**. The equity allocation grew from 60% to 75.06%. The extra return came with a larger peak-to-trough loss.
@@ -17,7 +24,7 @@ Starting with $100,000, buy and hold finished **$13,463 ahead of quarterly rebal
 | Annual | $283,336 | 11.12% | 11.64% | −21.32% | 3.35% |
 | Benchmark | $271,793 | 10.65% | 13.10% | −23.18% | 0.00% |
 
-Daily rebalancing finished $519 ahead of quarterly rebalancing, with more than seven times the turnover. This run assumed zero trading costs. I would test how sensitive that narrow lead is to trading costs before drawing a conclusion about frequency.
+Daily rebalancing finished $519 ahead of quarterly rebalancing, with more than seven times the turnover. This run assumed zero trading costs. The relatively small performance advantage of daily rebalancing, combined with significantly higher turnover, highlights the importance of transaction costs when determining an appropriate rebalancing frequency.
 
 ![Excel dashboard comparing five strategies across cumulative performance, drawdowns, excess return and risk versus return](dashboard.png)
 
@@ -46,7 +53,7 @@ python -m unittest -v
 - [metrics.py](metrics.py) contains selected calculations adapted from PortfolioLab. [example.py](example.py) illustrates fixed-weight volatility using five synthetic trading days.
 - [test_metrics.py](test_metrics.py) checks the calculations against small examples with known answers. [test_audit.py](test_audit.py) checks the saved results and confirms that a $1 change to the quarterly strategy’s final value triggers a failure.
 
-The daily strategy gives a useful cross-check. The initial ETF weights, asset volatilities and correlation matrix imply **11.8792% annualised volatility**. The standard deviation of the daily rebalanced portfolio returns gives the same result. The buy-and-hold portfolio allows weights to drift, so its volatility can differ.
+The daily strategy gives a useful cross-check. The initial ETF weights, asset volatilities and correlation matrix imply **11.8792% annualised volatility**. The annualised standard deviation of daily returns for the daily rebalanced portfolio produces the same result. The buy-and-hold portfolio allows weights to drift, so its volatility can differ.
 
 ### Data and conventions
 
